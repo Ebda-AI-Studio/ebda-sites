@@ -101,3 +101,11 @@ test('worker fails closed without the secret and gates every request', async () 
   assert.equal((await w.fetch(new Request('https://x/', auth('no')), { ...env, PREVIEW_PASSWORD: 'pw' })).status, 401);
   assert.equal((await w.fetch(new Request('https://x/', auth('')), env)).status, 401);
 });
+
+for (const id of ids) {
+  test(`${id}: the footer names the legal entity with its form, as the founding contract spells it`, () => {
+    assert.match(read(`dist/${id}/index.html`), /© \d{4} ابدأ ستوديو لتكنولوجيا المعلومات شركة شخص واحد محدودة المسئولية\./);
+    assert.match(read(`dist/${id}/en/index.html`), /© \d{4} Ebda Studio, One-Person Limited Liability Company\./);
+    for (const p of pages(id)) assert.doesNotMatch(read(p), /ابدأ استوديو|محدودة المسؤولية|للذكاء الاصطناعي والبرمجيات والتسويق الرقمي/, p);
+  });
+}
